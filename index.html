@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Precision Access Scaffolding - Digital Presence Audit</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --ink:#e6edf3; --mut:#9aa7b4;
+    --line:#2a3340; --accent:#2f81f7; --good:#3fb950; --ok:#bb8009; --warn:#d29922;
+    --bad:#f85149; --gradF:#f85149; --gradD:#e8702a; --gradC:#d29922; --gradB:#3fb950; --gradA:#2ea043;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--mut);font-weight:600}
+  header{padding:46px 0 28px;border-bottom:1px solid var(--line);
+    background:radial-gradient(1200px 400px at 70% -10%,rgba(47,129,247,.18),transparent)}
+  h1{font-size:30px;font-weight:800;margin:10px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:15px}
+  .hero{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;margin:34px 0 8px}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .gradecard{background:linear-gradient(160deg,#2a1410,#1c2330);border:1px solid var(--line);
+    border-radius:18px;padding:26px;text-align:center;position:relative;overflow:hidden}
+  .gradecard:before{content:"";position:absolute;inset:0;
+    background:radial-gradient(300px 160px at 50% 0,rgba(232,112,42,.22),transparent)}
+  .bigletter{font-size:96px;font-weight:900;line-height:1;color:var(--gradD);position:relative;
+    text-shadow:0 0 40px rgba(232,112,42,.45)}
+  .score100{font-size:18px;color:var(--mut);margin-top:6px;position:relative}
+  .heroread h2{font-size:21px;font-weight:800;margin-bottom:10px}
+  .heroread p{color:var(--mut);font-size:15.5px}
+  .heroread .tag{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--line);
+    border-radius:999px;font-size:13px;color:var(--ink);background:var(--panel)}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  .h{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  .rname{font-weight:600;font-size:15px}
+  .bar{height:7px;background:#0b0f15;border-radius:99px;margin-top:9px;overflow:hidden}
+  .fill{height:100%;border-radius:99px}
+  .badge{font-weight:800;font-size:15px;min-width:46px;height:46px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;color:#0d1117}
+  .gF{background:var(--gradF)}.gD{background:var(--gradD)}.gC{background:var(--gradC)}
+  .gB{background:var(--gradB);color:#06210f}.gA{background:var(--gradA);color:#06210f}
+  .sc{font-size:12px;color:var(--mut);margin-top:3px}
+  .opp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.opp{grid-template-columns:1fr}}
+  .ocard{background:linear-gradient(160deg,#0f2417,#161b22);border:1px solid #1f6f3a;border-radius:14px;padding:20px;text-align:center}
+  .ocard .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+  .ocard .big{font-size:30px;font-weight:900;color:var(--good);margin:8px 0 2px}
+  .ocard .small{font-size:13px;color:var(--mut)}
+  .oppnote{color:var(--mut);font-size:14px;margin-top:14px}
+  .arrow{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 2px;flex-wrap:wrap}
+  .pill{font-size:60px;font-weight:900;line-height:1}
+  .pill.from{color:var(--gradD)} .pill.to{color:var(--gradA)}
+  .pilllab{font-size:12px;color:var(--mut);text-align:center;text-transform:uppercase;letter-spacing:.1em}
+  .ar{font-size:34px;color:var(--mut)}
+  ul.road{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:760px){ul.road{grid-template-columns:1fr}}
+  ul.road li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:11px 14px;font-size:14.5px}
+  .road2 li{border-left-color:var(--good)}
+  .cta{text-align:center;padding:40px 0 56px}
+  .cta h2{font-size:22px;font-weight:800;margin-bottom:8px}
+  .cta p{color:var(--mut);font-size:15px}
+  footer{color:var(--mut);font-size:12.5px;text-align:center;padding:22px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Digital Presence Audit</div>
+    <h1>Precision Access Scaffolding</h1>
+    <div class="sub">Bedminster, Bristol &nbsp;·&nbsp; Website, Local SEO, Conversion, Reputation &amp; Admin Load</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="gradecard">
+      <div class="eyebrow" style="position:relative">Overall Grade</div>
+      <div class="bigletter">D</div>
+      <div class="score100">38 / 100</div>
+    </div>
+    <div class="heroread">
+      <h2>Ten years trading, a genuinely family-run outfit - on a site built for the 2010s.</h2>
+      <p>Precision Access has a real story: twin brothers Paul and Lee, their father Dale, all still directors a decade on, CITB-trained, covering everything from listed buildings to warehouse gantries across Bristol, Bath and South Wales. But there's no contact form, no booking path, no CRM signal anywhere, and the site itself looks a decade older than the business actually is. Every enquiry and every admin task runs through two mobile numbers and whatever's written down, which lines up exactly with "a lot of admin work" being the problem.</p>
+      <span class="tag">10+ years, genuinely family-run &nbsp;•&nbsp; 2010s-era site &nbsp;•&nbsp; Zero admin system</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="h">The Scorecard - 12 Categories</div>
+    <div class="grid">
+      <div class="row"><div><div class="rname">Brand &amp; Domain Architecture</div><div class="bar"><div class="fill" style="width:48%;background:var(--gradC)"></div></div><div class="sc">Own domain, branded email - the basics exist</div></div><div class="badge gC">C</div></div>
+      <div class="row"><div><div class="rname">Website Design &amp; UX</div><div class="bar"><div class="fill" style="width:22%;background:var(--gradF)"></div></div><div class="sc">Basic static HTML, early-to-mid 2010s aesthetic</div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Mobile Experience</div><div class="bar"><div class="fill" style="width:40%;background:var(--gradD)"></div></div><div class="sc">Technically responsive; not built for how people browse today</div></div><div class="badge gD">D</div></div>
+      <div class="row"><div><div class="rname">Site Speed &amp; Technical</div><div class="bar"><div class="fill" style="width:42%;background:var(--gradD)"></div></div><div class="sc">No schema markup found; basic HTML keeps it light at least</div></div><div class="badge gD">D+</div></div>
+      <div class="row"><div><div class="rname">On-Page SEO</div><div class="bar"><div class="fill" style="width:28%;background:var(--gradF)"></div></div><div class="sc">No meta descriptions visible, weak heading structure</div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Local SEO &amp; Google Profile</div><div class="bar"><div class="fill" style="width:35%;background:var(--gradD)"></div></div><div class="sc">10 years of real work with no visible review presence to show for it</div></div><div class="badge gD">D</div></div>
+      <div class="row"><div><div class="rname">Conversion &amp; Lead Capture</div><div class="bar"><div class="fill" style="width:15%;background:var(--gradF)"></div></div><div class="sc">No contact form, no booking tool - phone or email only</div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Speed-to-Lead &amp; Follow-up</div><div class="bar"><div class="fill" style="width:15%;background:var(--gradF)"></div></div><div class="sc">Two personal mobiles; no system behind either of them</div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Content &amp; Authority</div><div class="bar"><div class="fill" style="width:45%;background:var(--gradC)"></div></div><div class="sc">Genuinely broad scope claimed - listed buildings, gantries, shoring - never proven with photos</div></div><div class="badge gC">C-</div></div>
+      <div class="row"><div><div class="rname">Reviews &amp; Reputation</div><div class="bar"><div class="fill" style="width:20%;background:var(--gradF)"></div></div><div class="sc">No review count, no testimonials, no gallery found anywhere</div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Social Media Presence</div><div class="bar"><div class="fill" style="width:10%;background:var(--gradF)"></div></div><div class="sc">No social links found on the site at all</div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Tracking &amp; Ads Readiness</div><div class="bar"><div class="fill" style="width:30%;background:var(--gradD)"></div></div><div class="sc">Tag manager present; no clear funnel underneath it to track</div></div><div class="badge gD">D</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">What the Numbers Say Today</div>
+    <div class="opp">
+      <div class="ocard"><div class="lab">Years genuinely family-run</div><div class="big">10+</div><div class="small">twin brothers and their father, all still directors</div></div>
+      <div class="ocard"><div class="lab">Contact forms or booking tools</div><div class="big">0</div><div class="small">every enquiry, every admin task, runs off two mobile phones</div></div>
+      <div class="ocard"><div class="lab">Testimonials or reviews shown</div><div class="big">0</div><div class="small">a decade of completed jobs with nothing to show for it publicly</div></div>
+    </div>
+    <p class="oppnote">Wanting 3-5 extra jobs a week while already drowning in admin is a contradiction the current setup can't solve on its own - more enquiries into a system with no form, no CRM, and two phones just means more admin, not less. The fix here isn't more traffic first. It's a system that captures, sorts, and follows up automatically, so the extra jobs don't cost extra hours.</p>
+  </section>
+
+  <section>
+    <div class="h">Projected Grade After Build</div>
+    <div class="arrow">
+      <div><div class="pill from">D</div><div class="pilllab">Today · 38/100</div></div>
+      <div class="ar">→</div>
+      <div><div class="pill to">A-</div><div class="pilllab">After build · 87-90/100</div></div>
+    </div>
+    <p class="oppnote" style="text-align:center">Ten years of real, varied work is the hard part, and it's already done. The system to capture and run it without three people juggling phones is what's missing.</p>
+  </section>
+
+  <section>
+    <div class="h">Priority Roadmap - Fix First</div>
+    <ul class="road">
+      <li>A real enquiry form + CRM, so nothing lives on a personal phone anymore</li>
+      <li>Automated admin: quotes, scheduling, and follow-up handled by the system, not by hand</li>
+      <li>Missed-call text-back across both numbers, so no enquiry is ever lost</li>
+      <li>A rebuilt site that reflects a genuine 10-year, three-generation business</li>
+    </ul>
+    <div class="h" style="margin-top:24px">Build Next - Compounding Growth</div>
+    <ul class="road road2">
+      <li>Review engine: 10 years of completed jobs, finally turned into visible proof</li>
+      <li>A real project gallery - listed buildings and gantries are rare, differentiating work</li>
+      <li>Tracking wired properly so any future ad spend is measurable from day one</li>
+      <li>Location pages for Bristol, Bath, North Somerset, South Gloucestershire and South Wales</li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <h2>Ten years of real work. Zero system to run it.</h2>
+    <p>More jobs won't fix the admin. A system that captures and sorts them will.</p>
+  </div>
+
+</div>
+
+<footer>Prepared by Andrei Givero · AG Consulting &nbsp;|&nbsp; andrei170.github.io/ag1</footer>
+</body>
+</html>
