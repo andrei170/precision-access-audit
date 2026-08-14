@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Precision Access Scaffolding - Demo Concept by AG1</title>
+<style>
+  :root{
+    --bg:#0e1114; --panel:#161b1f; --panel2:#1c2227; --ink:#f2f0e8; --mut:#a4aeab;
+    --line:#28313a; --blue:#4a90d9; --blue2:#2f6bb0; --steel:#2c3a44; --good:#63b57f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .ribbon{background:linear-gradient(90deg,#0e1c26,#153347,#0e1c26);color:#a9d2f0;text-align:center;
+    padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{font-size:20px;font-weight:800}.brand span{color:var(--blue)}
+  .navcta{text-decoration:none;background:var(--blue);color:#0a1620;font-weight:800;font-size:14px;
+    padding:12px 22px;border-radius:8px}
+
+  .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;
+    background:linear-gradient(180deg,rgba(14,17,20,.3) 0%,rgba(14,17,20,.6) 55%,rgba(14,17,20,.97) 100%),
+      url('https://www.precisionaccess.co.uk/_webedit/cached-images/33-0-0-307-10000-7997-1536.jpg') center/cover;
+    animation:fadeUp .8s ease both}
+  .hero .wrap{padding-bottom:60px}
+  .kick{color:var(--blue);font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
+  h1{font-size:clamp(34px,5.8vw,58px);line-height:1.1;font-weight:800;margin:16px 0 18px;max-width:17ch;
+    text-shadow:0 4px 30px rgba(0,0,0,.5)}
+  .hero p{font-size:17px;color:#dbe0da;max-width:52ch;margin-bottom:28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:16px 28px;border-radius:8px}
+  .btn.blue{background:var(--blue);color:#0a1620;box-shadow:0 10px 28px rgba(74,144,217,.25)}
+  .btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .hero .micro{margin-top:16px;font-size:13.5px;color:#b6bfba}
+  .hero .micro b{color:var(--blue)}
+
+  .trust{border-bottom:1px solid var(--line);background:var(--panel)}
+  .trust .wrap{display:flex;justify-content:space-between;gap:18px;padding:20px 24px;flex-wrap:wrap}
+  .titem{font-size:13.5px;color:var(--mut)}
+  .titem b{color:var(--ink);display:block;font-size:17px;margin-bottom:2px}
+
+  section{padding:70px 0}
+  .eyebrow{color:var(--blue);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
+  h2{font-size:clamp(27px,3.7vw,40px);font-weight:800;margin:12px 0 16px}
+  .lede{font-size:16px;color:var(--mut);max-width:64ch}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  @media(max-width:800px){.split{grid-template-columns:1fr}}
+  .picard{position:relative;border-radius:16px;overflow:hidden;min-height:280px;background-size:cover;
+    background-position:center;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+  .picard:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,14,.9),rgba(10,12,14,.05) 55%)}
+  .picard .cap{position:absolute;left:20px;right:20px;bottom:18px}
+  .picard .cap .tag{color:var(--blue);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+  .picard .cap h3{font-size:19px;font-weight:800;margin-top:5px;color:#fff}
+
+  .capacity{background:linear-gradient(160deg,#0e1c26,var(--panel));border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line)}
+  .cap-wrap{display:flex;align-items:center;justify-content:center;gap:36px;margin-top:36px;flex-wrap:wrap}
+  .cap-num{text-align:center}
+  .cap-num b{display:block;font-size:56px;font-weight:900;color:var(--blue)}
+  .cap-num span{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+  .cap-arrow{font-size:30px;color:var(--mut)}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+  @media(max-width:800px){.services{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.services{grid-template-columns:1fr}}
+  .scard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .scard h3{font-size:15px;margin-bottom:6px}
+  .scard p{font-size:13px;color:var(--mut)}
+
+  .quote-sec{background:var(--panel)}
+  .quote-sec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-top:70px;padding-bottom:70px}
+  @media(max-width:860px){.quote-sec .wrap{grid-template-columns:1fr}}
+  .checklist{list-style:none;margin-top:20px}
+  .checklist li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .checklist li:first-child{border-top:0}
+  .checklist li:before{content:"";flex-shrink:0;width:8px;height:8px;border-radius:99px;background:var(--blue);margin-top:7px}
+  .form{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 18px 44px rgba(0,0,0,.25)}
+  .form h3{font-size:22px;margin-bottom:4px}
+  .form p{color:var(--mut);font-size:13px;margin-bottom:18px}
+  .q{border:1px solid var(--line);border-radius:9px;padding:13px 14px;margin-top:10px;color:#c3ccc6;
+    background:#10151a;font-size:14.5px}
+  .submit{margin-top:16px;width:100%;border:0;background:var(--blue);color:#0a1620;padding:15px;
+    border-radius:9px;font-weight:800;font-size:15px;cursor:pointer}
+  .fine{font-size:11px!important;text-align:center;margin-top:10px!important;color:#8a9490}
+
+  .final{text-align:center;padding:86px 0;position:relative;
+    background:linear-gradient(rgba(14,17,20,.6),rgba(14,17,20,.94)),
+      url('https://www.precisionaccess.co.uk/_webedit/cached-images/20-0-0-1414-10000-6921-1536.jpg') center/cover}
+  .final h2{font-size:clamp(28px,4.2vw,44px);max-width:16ch;margin:0 auto 14px}
+  .final p{color:#d8ddd6;max-width:52ch;margin:0 auto 28px}
+
+  footer{padding:32px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#101418;border-top:2px solid var(--blue2);
+    display:none;gap:10px;justify-content:center;padding:12px 14px}
+  .callbar a{flex:1;max-width:260px;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;
+    padding:14px 10px;border-radius:9px}
+  .callbar .c1{background:var(--blue);color:#0a1620}
+  .callbar .c2{border:1.5px solid var(--blue2);color:var(--ink)}
+  @media(max-width:800px){.callbar{display:flex}body{padding-bottom:78px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Design concept prepared for Precision Access Scaffolding by AG1 Consulting - not the live site</div>
+
+<div class="wrap">
+  <nav>
+    <div class="brand">Precision <span>Access</span></div>
+    <a class="navcta" href="#quote">Get a Quote</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kick">Bristol · Bath · North Somerset · South Gloucestershire · South Wales</div>
+    <h1>Ten years of scaffolding done right. Built to take 3-5 more jobs a week.</h1>
+    <p>A genuine family business, Paul, Lee and Dale, covering everything from domestic wraps to listed buildings and warehouse gantries. This is the site and system built to carry the extra work without the extra admin.</p>
+    <div class="cta-row">
+      <a class="btn blue" href="#quote">Get a Quote</a>
+      <a class="btn ghost" href="tel:+447795474489">Call 07795 474489</a>
+    </div>
+    <div class="micro"><b>7 days a week, 24 hours a day</b> - now backed by a system that answers as fast as you do.</div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="titem"><b>10+ Years</b>Family run, Paul, Lee &amp; Dale</div>
+    <div class="titem"><b>C.I.T.B Trained</b>Fully qualified scaffolders</div>
+    <div class="titem"><b>Domestic + Commercial</b>Housing to listed buildings</div>
+    <div class="titem"><b>24/7 Cover</b>Bristol, Bath &amp; South Wales</div>
+  </div>
+</div>
+
+<div class="capacity">
+  <div class="wrap">
+    <div class="eyebrow">The goal, made concrete</div>
+    <h2 style="color:#fff">3 to 5 extra jobs a week, without 3 to 5 extra headaches.</h2>
+    <p class="lede" style="color:#c3ccc6">Every one of those jobs still has to be quoted, scheduled and followed up. The system below is what makes the extra jobs additive, not just extra admin on top of what's already stretched.</p>
+    <div class="cap-wrap">
+      <div class="cap-num"><b>Today</b><span>Two mobiles, no system</span></div>
+      <div class="cap-arrow">→</div>
+      <div class="cap-num"><b>+3-5</b><span>jobs a week, handled</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Real work, rarely seen this varied</div>
+    <h2>From housing sites to listed buildings.</h2>
+    <div class="split">
+      <div class="picard" style="background-image:url('https://www.precisionaccess.co.uk/_webedit/cached-images/33-0-0-307-10000-7997-1536.jpg')">
+        <div class="cap"><div class="tag">On Site</div><h3>Domestic &amp; commercial access</h3></div>
+      </div>
+      <div class="picard" style="background-image:url('https://www.precisionaccess.co.uk/_webedit/cached-images/20-0-0-1414-10000-6921-1536.jpg')">
+        <div class="cap"><div class="tag">Recent Job</div><h3>Built for the bigger contracts</h3></div>
+      </div>
+    </div>
+    <div class="services">
+      <div class="scard"><h3>Domestic Projects</h3><p>Housing, extensions, roof access, re-roofing.</p></div>
+      <div class="scard"><h3>Commercial Projects</h3><p>Warehouses, gantries, shoring, edge protection.</p></div>
+      <div class="scard"><h3>Listed Buildings</h3><p>Specialist access most local scaffolders don't offer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-sec" id="quote">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Get a quote</div>
+      <h2>A real quote, without three phone calls to get it.</h2>
+      <p class="lede">Nothing about the work changes. This is one form that captures the job properly the first time, so it goes straight into a pipeline instead of a memory.</p>
+      <ul class="checklist">
+        <li>Job type: domestic, commercial, or specialist access</li>
+        <li>Site address and rough scaffold duration</li>
+        <li>Instant acknowledgement, same-day quote</li>
+        <li>Every enquiry tracked, nothing lost between three phones</li>
+      </ul>
+    </div>
+    <div class="form"><h3>Quick quote request</h3><p>Concept preview. This form does not submit.</p>
+      <div class="q">Job type: <b style="color:var(--ink)">Domestic / Commercial / Listed building</b></div>
+      <div class="q">Site postcode</div>
+      <div class="q">Roughly how long is the scaffold needed?</div>
+      <div class="q">Best way to reach you</div>
+      <button class="submit" type="button">Get My Quote</button>
+      <p class="fine">Every enquiry gets an instant reply and lands in one system, not one phone.</p>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="eyebrow">Bristol, Bath &amp; South Wales</div>
+    <h2>Ten years of real work. Room for the next five jobs a week.</h2>
+    <p>The same family, the same standard, with a system built to carry the extra work.</p>
+    <a class="btn blue" href="#quote">Get a Quote</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Precision Access Scaffolding Ltd · Bedminster, Bristol · Family run since 2016</div>
+    <div>Design concept by AG1 Consulting · Not the live website</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="c1" href="tel:+447795474489">Call Now</a>
+  <a class="c2" href="#quote">Get a Quote</a>
+</div>
+
+</body>
+</html>
